@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy Keepsy Pro</title>
+<meta name="description" content="Buy Keepsy Pro: a one-time license, $19.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico">
+<link rel="alternate" hreflang="he" href="he/buy.html">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/keepsy-64.png" alt="">Keepsy</a>
+    <nav><a class="lang" href="he/buy.html" lang="he">עברית</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap" style="max-width:640px">
+    <img class="logo" src="assets/keepsy-logo.svg" alt="Keepsy logo">
+    <h1 id="title">Keepsy Pro</h1>
+    <p class="lead" id="lead">$19, one time. Unlimited folders, network folders and notifications.</p>
+    <p><button class="btn" id="buy" type="button">Open the secure checkout</button></p>
+    <p class="small" id="note">Payment is handled by Paddle, our reseller. Beta testers: enter the code <strong>BETA</strong> at checkout to pay $12. Your license key arrives by email within 24 hours; paste it into Keepsy: Settings, License, Activate.</p>
+    <p class="small"><a href="terms.html">Terms of use</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund policy</a></p>
+  </div>
+</section>
+</main>
+<!-- The only outside script on this website: Paddle's checkout, on this page only. -->
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  var PRICE_ID = "pri_01m92ygg79yv93t4jbkygv814j";
+  var TOKEN = "live_aea6fd34aa0e03933aece639ab4";
+  var paid = false;
+  Paddle.Initialize({
+    token: TOKEN,
+    eventCallback: function (e) {
+      if (e && e.name === "checkout.completed" && !paid) {
+        paid = true;
+        document.getElementById("title").textContent = "Thank you!";
+        document.getElementById("lead").textContent = "Your payment went through. Your Keepsy Pro license key will arrive by email within 24 hours (check your spam folder too).";
+        document.getElementById("buy").style.display = "none";
+        document.getElementById("note").textContent = "To activate: open Keepsy, Settings, License, paste the key and press Activate. Questions: keepsy.autocleaner@gmail.com";
+      }
+    }
+  });
+  function openCheckout() {
+    Paddle.Checkout.open({ items: [{ priceId: PRICE_ID, quantity: 1 }], settings: { displayMode: "overlay", locale: "en" } });
+  }
+  document.getElementById("buy").addEventListener("click", openCheckout);
+  // Opened from Keepsy's Buy button or the website (not from a Paddle payment link): open the checkout right away.
+  if (!/[?&]_ptxn=/.test(location.search)) openCheckout();
+</script>
+</body>
+</html>

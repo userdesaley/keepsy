@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קניית קיפסי Pro</title>
+<meta name="description" content="קניית קיפסי Pro: רישיון חד-פעמי, ‎$19.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico">
+<link rel="alternate" hreflang="en" href="../buy.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/keepsy-64.png" alt="">קיפסי</a>
+    <nav><a class="lang" href="../buy.html" lang="en">English</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap" style="max-width:640px">
+    <img class="logo" src="../assets/keepsy-logo.svg" alt="הלוגו של קיפסי">
+    <h1 id="title">קיפסי Pro</h1>
+    <p class="lead" id="lead"><span class="ltr">$19</span>, תשלום חד-פעמי. תיקיות ללא הגבלה, תיקיות רשת והתראות.</p>
+    <p><button class="btn" id="buy" type="button">פתיחת התשלום המאובטח</button></p>
+    <p class="small" id="note">התשלום מתבצע דרך Paddle, המשווקת שלנו. בודקי בטא: הזינו בתשלום את הקוד <strong>BETA</strong> כדי לשלם <span class="ltr">$12</span>. מפתח הרישיון יישלח אליכם במייל תוך 24 שעות. מדביקים אותו בקיפסי: הגדרות ← רישיון ← הפעלת הרישיון.</p>
+    <p class="small"><a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">פרטיות</a> · <a href="refund.html">מדיניות החזרים</a></p>
+  </div>
+</section>
+</main>
+<!-- The only outside script on this website: Paddle's checkout, on this page only. -->
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  var PRICE_ID = "pri_01m92ygg79yv93t4jbkygv814j";
+  var TOKEN = "live_aea6fd34aa0e03933aece639ab4";
+  var paid = false;
+  Paddle.Initialize({
+    token: TOKEN,
+    eventCallback: function (e) {
+      if (e && e.name === "checkout.completed" && !paid) {
+        paid = true;
+        document.getElementById("title").textContent = "תודה!";
+        document.getElementById("lead").textContent = "התשלום עבר בהצלחה. מפתח הרישיון לקיפסי Pro יישלח אליכם במייל תוך 24 שעות (כדאי לבדוק גם בתיקיית הספאם).";
+        document.getElementById("buy").style.display = "none";
+        document.getElementById("note").textContent = "להפעלה: פתחו את קיפסי ← הגדרות ← רישיון, הדביקו את המפתח ולחצו על \"הפעלת הרישיון\". לשאלות: keepsy.autocleaner@gmail.com";
+      }
+    }
+  });
+  function openCheckout() {
+    Paddle.Checkout.open({ items: [{ priceId: PRICE_ID, quantity: 1 }], settings: { displayMode: "overlay", locale: "he" } });
+  }
+  document.getElementById("buy").addEventListener("click", openCheckout);
+  if (!/[?&]_ptxn=/.test(location.search)) openCheckout();
+</script>
+</body>
+</html>
