@@ -24,7 +24,8 @@
     <h1 id="title">Keepsy Pro</h1>
     <p class="lead" id="lead">$19, one time. Unlimited folders, network folders and notifications.</p>
     <p><button class="btn" id="buy" type="button">Open the secure checkout</button></p>
-    <p class="small" id="note">Payment is handled by Paddle, our reseller. Beta testers: enter the code <strong>BETA</strong> at checkout to pay $12. Your license key arrives by email within 24 hours; paste it into Keepsy: Settings, License, Activate.</p>
+    <p class="small" id="howto">Pro unlocks the Keepsy app you install from this website. Don't have it yet? <a href="https://github.com/userdesaley/keepsy/releases/latest/download/Keepsy-Setup.exe">Download Keepsy</a> first (free), then come back here.</p>
+    <p class="small" id="note">Payment is handled by Paddle, our reseller. Beta testers: enter the code <strong>BETA</strong> at checkout to pay $12. Your license key arrives by email, usually within a few minutes; paste it into Keepsy: Settings, License, Activate.</p>
     <p class="small"><a href="terms.html">Terms of use</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund policy</a></p>
   </div>
 </section>
@@ -41,9 +42,10 @@
       if (e && e.name === "checkout.completed" && !paid) {
         paid = true;
         document.getElementById("title").textContent = "Thank you!";
-        document.getElementById("lead").textContent = "Your payment went through. Your Keepsy Pro license key will arrive by email within 24 hours (check your spam folder too).";
+        document.getElementById("lead").textContent = "Your payment went through. Your Keepsy Pro license key will arrive by email, usually within a few minutes (check your spam folder too).";
         document.getElementById("buy").style.display = "none";
         document.getElementById("note").textContent = "To activate: open Keepsy, Settings, License, paste the key and press Activate. Questions: keepsy.autocleaner@gmail.com";
+        document.getElementById("howto").innerHTML = 'Keepsy not installed yet? <a href="https://github.com/userdesaley/keepsy/releases/latest/download/Keepsy-Setup.exe">Download Keepsy</a>, install it, then paste the key.';
       }
     }
   });
