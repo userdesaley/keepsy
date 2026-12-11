@@ -73,7 +73,7 @@
   <div class="wrap">
     <img class="logo" src="assets/keepsy-logo.svg" alt="Keepsy logo">
     <h1>Your storage never fills up.<br>Your folders stay relevant.</h1>
-    <p class="lead">Security camera recordings, recorders and download folders grow every day, until they take up all the storage on your PC. Keepsy watches those folders and deletes old files automatically: by age (for example, keep only the last 14 days) or by size (for example, never let the folder pass 500&nbsp;GB).</p>
+    <p class="lead">Security camera recordings, recorders and download folders grow every day, until they take up all the storage on your PC. Keepsy watches those folders and cleans out old files automatically: by age (for example, keep only the last 14 days), by size (never let the folder pass 500&nbsp;GB) or by free space (always keep 50&nbsp;GB free on the drive). Old files are deleted, or with Keepsy Pro, moved to another drive.</p>
     <a class="btn" href="https://github.com/userdesaley/keepsy/releases/latest/download/Keepsy-Setup.exe">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
       Download free for Windows
@@ -106,10 +106,16 @@
         <h3>Keep the last N days</h3><p>Files older than the days you choose are removed. Each file is judged on its own.</p></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg></div>
         <h3>Keep a folder under X GB</h3><p>When the folder grows past your limit, the oldest files go first, with headroom so it doesn't trim a little every minute.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h3>Keep free space on the drive</h3><p>Choose how much space must stay free, for example 50&nbsp;GB. Keepsy deletes the oldest files only when the drive gets too full, and always keeps the newest ones.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h13M12 7l5 5-5 5"/><path d="M21 5v14"/></svg></div>
+        <h3>Move instead of delete (Pro)</h3><p>Send old recordings to a second drive or a NAS instead of deleting them. Each file is copied, checked, and only then removed from here. Optionally, delete them there after a number of days.</p></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
-        <h3>Works in the background</h3><p>A Windows service does the cleaning, even when nobody is signed in. A tray icon shows that protection is on.</p></div>
+        <h3>Works in the background</h3><p>A Windows service does the cleaning, even when nobody is signed in. A tray icon shows that automatic cleaning is on.</p></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></div>
         <h3>Whole folder trees</h3><p>Subfolders are included, with exclusions for the ones you want to keep, and optional removal of empty folders.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></div>
+        <h3>Set up in four short steps</h3><p>Which folder, which files, when to clean and what to do with old files. One simple choice per step, and a summary of what will happen before you save.</p></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/><path d="M17 15l4 4M21 15l-4 4"/></svg></div>
         <h3>Hebrew names, done right</h3><p>Hebrew, English and mixed file names, very long paths: found, previewed, removed and logged correctly. The app speaks Hebrew too.</p></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg></div>
@@ -134,7 +140,7 @@
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9"/></svg></div>
         <h3>Protected places</h3><p>Drive roots, Windows, Program Files and user profile folders are refused. Links out of your folder are never followed.</p></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></div>
-        <h3>Everything is logged</h3><p>Every removed file is recorded: time, name, size and rule. Export the details to Excel any time.</p></div>
+        <h3>Everything is logged</h3><p>Every deleted or moved file is recorded: time, name, size and rule. Export the details to Excel any time.</p></div>
     </div>
   </div>
 </section>
@@ -144,9 +150,9 @@
     <h2>Up and running in three steps</h2>
     <p class="sub">&nbsp;</p>
     <div class="steps">
-      <div class="card"><h3>Install</h3><p>Run the setup. It installs Keepsy and turns protection on. Nothing else to install.</p></div>
-      <div class="card"><h3>Pick a folder</h3><p>Choose the folder that keeps growing (for example, your recordings folder), the kind of files (videos, photos or audio) and how long to keep them.</p></div>
-      <div class="card"><h3>Check and save</h3><p>See what would be removed right now, press Save, and Keepsy takes it from there.</p></div>
+      <div class="card"><h3>Install</h3><p>Run the setup. It installs Keepsy and turns automatic cleaning on. Nothing else to install.</p></div>
+      <div class="card"><h3>Pick a folder</h3><p>Choose the folder that keeps growing (for example, your recordings folder), the kind of files (videos, photos or audio) and when to clean: by days, by size or by free space.</p></div>
+      <div class="card"><h3>Check and save</h3><p>See which files would be cleaned right now, press Save, and Keepsy takes it from there.</p></div>
     </div>
   </div>
 </section>
@@ -162,9 +168,9 @@
         <p class="price-note">Free forever, no time limit</p>
         <ul>
           <li>One folder (with all its subfolders)</li>
-          <li>Keep by days or by size</li>
+          <li>Keep by days, by size or by free space</li>
           <li>All safety features</li>
-          <li>Tray icon showing protection status</li>
+          <li>Tray icon showing that cleaning is on</li>
         </ul>
         <div class="cta">
           <a class="btn ghost" href="https://github.com/userdesaley/keepsy/releases/latest/download/Keepsy-Setup.exe">Download free</a>
@@ -180,6 +186,7 @@
           <li>Everything in Free</li>
           <li>Unlimited folders</li>
           <li>Network folders (NAS, shared drives)</li>
+          <li>Move old files to another drive or a NAS</li>
           <li>Notifications: "Removed 3 files (12 GB)", "a folder needs your approval"</li>
         </ul>
         <div class="cta">
@@ -210,6 +217,8 @@
     <details><summary>Can it delete the wrong files?</summary><p>Keepsy shows you what it would remove before a rule first runs, refuses system and profile folders, never touches files that changed in the last few minutes, and stops to ask if a run would remove an unusually large part of a folder. With the safety net on, removed files can be restored for the days you choose.</p></details>
     <details><summary>Does Keepsy need the internet or collect data?</summary><p>No. Keepsy works fully offline. The only thing it does online is ask the Keepsy website for the latest version number, so it can tell you about updates; nothing about you or your files is sent, and you can turn it off in Settings. Your folder list, settings and logs stay on your PC.</p></details>
     <details><summary>Does it work with network folders?</summary><p>Yes, with Keepsy Pro. Use the full network path (for example <span class="ltr">\\nas\cameras</span>).</p></details>
+    <details><summary>Can Keepsy move old files instead of deleting them?</summary><p>Yes, with Keepsy Pro. In the folder's setup, choose <em>Move them to another place</em> and pick a second drive or a network folder (for example <span class="ltr">\\nas\archive</span>). Each file is copied, checked, and only then removed from the original folder. The moved files can be deleted there after a number of days, or kept for good.</p></details>
+    <details><summary>What does "keep free space on the drive" do?</summary><p>Instead of a number of days or a folder size, Keepsy watches the free space on the drive. When it drops below the minimum you choose (for example 50&nbsp;GB), the oldest files in the folder go first, until there is enough space again. Files from the last 2 days are always kept (you can change this). This is included in Keepsy Free too.</p></details>
     <details><summary>Is Keepsy Pro a separate download?</summary><p>No. There is one Keepsy app for everyone: download and install it from this page. Pro is a license key you buy and paste into Settings, License. Pro unlocks right away, without reinstalling, and your folders and settings stay as they are.</p></details>
     <details><summary>How do I uninstall it?</summary><p>Settings, Apps, Keepsy, Uninstall. You can choose to keep your settings for a later reinstall. Your own files are never touched.</p></details>
   </div>
