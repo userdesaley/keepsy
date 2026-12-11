@@ -64,8 +64,7 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 10px; text-align: center; 
 .plan ul { list-style: none; padding: 0; margin: 16px 0 0; }
 .plans .plan ul { flex: 1; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 .plan li { padding: 6px 0; padding-inline-start: 28px; position: relative; }
-.plan li::before { content: ""; position: absolute; inset-inline-start: 4px; top: 13px; width: 12px; height: 7px; border-inline-start: 2.5px solid var(--ok); border-bottom: 2.5px solid var(--ok); transform: rotate(-45deg); }
-[dir="rtl"] .plan li::before { transform: rotate(45deg) scaleX(-1); }
+.plan li::before { content: ""; position: absolute; inset-inline-start: 4px; top: 13px; width: 12px; height: 7px; border-left: 2.5px solid var(--ok); border-bottom: 2.5px solid var(--ok); transform: rotate(-45deg); } /* physical borders: the same check mark in Hebrew and English */
 .plan .cta { margin-top: 26px; text-align: center; }
 .plan .cta .btn { width: 100%; justify-content: center; }
 .plan .cta .small { margin: 10px 0 0; font-size: 13.5px; }
