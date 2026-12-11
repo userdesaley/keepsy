@@ -50,7 +50,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 
@@ -206,6 +206,7 @@
     <p class="sub">&nbsp;</p>
     <details><summary>Which Windows versions does Keepsy run on?</summary><p>Windows 10 (version 1809 or later) and Windows 11, 64-bit. Everything Keepsy needs is included in the setup.</p></details>
     <details><summary>Windows says "Windows protected your PC". Is that normal?</summary><p>Yes, for now: Keepsy is new and not code-signed yet, so Windows SmartScreen asks first. Choose <em>More info</em>, then <em>Run anyway</em>.</p></details>
+    <details><summary>How fast is it on a big camera recorder?</summary><p>On a simulated recorder with 16 cameras and 30 days of recordings (92,160 files in 12,046 folders), each check takes about a second and a half and the daily cleanup about 4 seconds. Real 1 GB recordings are deleted just as fast. See the <a href="speed.html">speed test</a> for every step.</p></details>
     <details><summary>Can it delete the wrong files?</summary><p>Keepsy shows you what it would remove before a rule first runs, refuses system and profile folders, never touches files that changed in the last few minutes, and stops to ask if a run would remove an unusually large part of a folder. With the safety net on, removed files can be restored for the days you choose.</p></details>
     <details><summary>Does Keepsy need the internet or collect data?</summary><p>No. Keepsy works fully offline. The only thing it does online is ask the Keepsy website for the latest version number, so it can tell you about updates; nothing about you or your files is sent, and you can turn it off in Settings. Your folder list, settings and logs stay on your PC.</p></details>
     <details><summary>Does it work with network folders?</summary><p>Yes, with Keepsy Pro. Use the full network path (for example <span class="ltr">\\nas\cameras</span>).</p></details>
@@ -223,6 +224,7 @@
     <a href="terms.html">Terms of use</a>
     <a href="privacy.html">Privacy</a>
     <a href="refund.html">Refund policy</a>
+    <a href="speed.html">Speed test</a>
   </div>
 </footer>
 </body>

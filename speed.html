@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keepsy speed test: a 16-camera security recorder</title>
+<meta name="description" content="How fast Keepsy cleans a security camera recorder: 16 cameras, 30 days, 92,160 files in 12,046 folders. Each check takes about 1.5 seconds, the daily cleanup about 4 seconds.">
+<link rel="icon" href="favicon.ico">
+<link rel="canonical" href="https://userdesaley.github.io/keepsy/speed.html">
+<link rel="alternate" hreflang="en" href="https://userdesaley.github.io/keepsy/speed.html">
+<link rel="alternate" hreflang="he" href="https://userdesaley.github.io/keepsy/he/speed.html">
+<link rel="alternate" hreflang="x-default" href="https://userdesaley.github.io/keepsy/speed.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Keepsy">
+<meta property="og:title" content="Keepsy speed test: a 16-camera security recorder">
+<meta property="og:description" content="16 cameras, 30 days, 92,160 files: each check takes about 1.5 seconds, the daily cleanup about 4 seconds.">
+<meta property="og:url" content="https://userdesaley.github.io/keepsy/speed.html">
+<meta property="og:image" content="https://userdesaley.github.io/keepsy/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=4">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/keepsy-64.png" alt="">Keepsy</a>
+    <nav><a href="./#pricing" class="hide-sm">Free &amp; Pro</a><a class="lang" href="he/speed.html" lang="he">עברית</a></nav>
+  </div>
+</header>
+<main>
+<section style="padding-top:40px">
+  <div class="wrap" style="max-width:880px">
+    <h1 style="font-size:34px; margin:0 0 6px">How fast is Keepsy?</h1>
+    <p class="small" style="margin-top:0">Speed test, December 2026</p>
+    <p>We built a simulated security camera recorder (NVR) with 16 cameras and 30 days of recordings, stored the way recorders store them, and let Keepsy clean it. Every step below was timed on an ordinary laptop.</p>
+
+    <div class="stats">
+      <div class="stat"><b>1.5 s</b><span>to check the whole recorder (92,160 files)</span></div>
+      <div class="stat"><b>4 s</b><span>for the daily cleanup (one day of recordings)</span></div>
+      <div class="stat"><b>34 s</b><span>for a first cleanup of 16 days (49,198 files, 10.6 TB)</span></div>
+      <div class="stat"><b>79 MB</b><span>the most memory Keepsy used</span></div>
+    </div>
+
+    <h2 class="h-start">The test recorder</h2>
+    <ul>
+      <li>16 cameras recording around the clock for 30 days, in 15-minute clips, with a snapshot for every clip.</li>
+      <li>Stored like a recorder does, camera, then date, then hour, for example:<br><code class="path">Camera 01 - Entrance\2026-11-12\14\CH01_20261112_140000.mp4</code></li>
+      <li>92,160 files in 12,046 folders, with English and Hebrew camera names.</li>
+      <li>About 450 MB per clip: 19.8 TB of recordings in all.</li>
+    </ul>
+
+    <h2 class="h-start">Results</h2>
+    <div class="table-wrap">
+      <table class="results">
+        <thead><tr><th>Step</th><th>Time</th><th>Files</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr><td>Check with nothing to delete<span class="note">What Keepsy does on every check.</span></td><td class="num" data-label="Time">1.6 s</td><td class="num" data-label="Files">92,160 checked</td><td class="num" data-label="Size">&nbsp;</td></tr>
+          <tr><td>The same check again<span class="note">Windows remembers the folder list.</span></td><td class="num" data-label="Time">1.4 s</td><td class="num" data-label="Files">92,160 checked</td><td class="num" data-label="Size">&nbsp;</td></tr>
+          <tr><td>Preview: keep the last 14 days<span class="note">Keepsy stopped to ask first: more than half the files would go.</span></td><td class="num" data-label="Time">1.3 s</td><td class="num" data-label="Files">49,198</td><td class="num" data-label="Size">10.6 TB</td></tr>
+          <tr><td>First cleanup, after approval<span class="note">Empty day and hour folders were removed too.</span></td><td class="num" data-label="Time">34 s</td><td class="num" data-label="Files">49,198</td><td class="num" data-label="Size">10.6 TB</td></tr>
+          <tr><td>Daily cleanup: one more day ages out<span class="note">Ran on its own, no approval needed.</span></td><td class="num" data-label="Time">3.9 s</td><td class="num" data-label="Files">3,074</td><td class="num" data-label="Size">676 GB</td></tr>
+          <tr><td>Size limit: keep the recorder under 6 TB<span class="note">Oldest recordings first.</span></td><td class="num" data-label="Time">12.6 s</td><td class="num" data-label="Files">14,782</td><td class="num" data-label="Size">3.2 TB</td></tr>
+          <tr><td>Check after cleaning</td><td class="num" data-label="Time">0.5 s</td><td class="num" data-label="Files">25,106 checked</td><td class="num" data-label="Size">&nbsp;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="h-start">Real heavy recordings</h2>
+    <p>The recorder above uses files that report their full size but take almost no disk space, because a 20 TB recorder doesn't fit on a laptop. To make sure real big recordings are just as fast, we also recorded 48 files of 1 GB each that really took 48 GB of disk space, written by 4 cameras at the same time.</p>
+    <div class="table-wrap">
+      <table class="results">
+        <thead><tr><th>Step</th><th>Time</th><th>Files</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr><td>Delete recordings older than 30 days<span class="note">Free disk space went up by exactly 24 GB.</span></td><td class="num" data-label="Time">0.03 s</td><td class="num" data-label="Files">24</td><td class="num" data-label="Size">24 GB</td></tr>
+          <tr><td>Safety net: move recordings older than 12 days<span class="note">They can be restored for 3 days.</span></td><td class="num" data-label="Time">0.17 s</td><td class="num" data-label="Files">12</td><td class="num" data-label="Size">12 GB</td></tr>
+          <tr><td>Size limit: keep the folder under 5 GB<span class="note">Oldest recordings first.</span></td><td class="num" data-label="Time">0.04 s</td><td class="num" data-label="Files">8</td><td class="num" data-label="Size">8 GB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Deleting a file takes about the same time whatever its size, so Keepsy's speed depends on how many files there are, not on how many gigabytes.</p>
+
+    <h2 class="h-start">What this means for you</h2>
+    <ul>
+      <li>Keepsy checks a size rule every 15 minutes and a days rule once a day. Checking a full 16-camera recorder takes about a second and a half, then Keepsy waits for the next check.</li>
+      <li>The daily cleanup of a 16-camera recorder takes a few seconds.</li>
+      <li>Only the first cleanup of a recorder that was never cleaned takes longer, and Keepsy asks before it: you see what will be deleted and approve it.</li>
+    </ul>
+
+    <h2 class="h-start">How we tested</h2>
+    <ul>
+      <li>The test runs Keepsy's cleaning engine, the same code the Keepsy background service runs, on a folder built for the test, and times each step. The test folders are deleted at the end.</li>
+      <li>Laptop: Intel Core i5-1135G7, 8 GB memory, NVMe SSD, Windows 11, Microsoft Defender on.</li>
+      <li>We ran the whole test twice; the table shows the first run. The second run deleted exactly the same files, and the times were close: for example 31 s for the first cleanup and 4.1 s for the daily cleanup.</li>
+      <li>Tested on the PC's own drive. A network folder (NAS) is slower and depends on the network; we haven't measured it yet.</li>
+    </ul>
+
+    <p style="margin-top:28px; text-align:center"><a class="btn" href="https://github.com/userdesaley/keepsy/releases/latest/download/Keepsy-Setup.exe">Download Keepsy free</a></p>
+    <p class="small" style="text-align:center">Windows 10 and 11, 64-bit. <a href="./">Back to the Keepsy home page</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/keepsy-64.png" alt="">Keepsy</a>
+    <a href="terms.html">Terms of use</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="he/speed.html" lang="he">עברית</a>
+  </div>
+</footer>
+</body>
+</html>
