@@ -32,7 +32,7 @@
   </div>
 </section>
 </main>
-<!-- The only outside script on this website: Paddle's checkout, on this page only. -->
+<!-- Paddle's checkout, on this page only. The website's only other outside script is the visitor counter (assets/count.js). -->
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
   var PRICE_ID = "pri_01m92ygg79yv93t4jbkygv814j";
@@ -58,5 +58,6 @@
   // Opened from Keepsy's Buy button or the website (not from a Paddle payment link): open the checkout right away.
   if (!/[?&]_ptxn=/.test(location.search)) openCheckout();
 </script>
+<script src="assets/count.js?v=1" defer></script>
 </body>
 </html>

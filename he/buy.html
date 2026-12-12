@@ -32,7 +32,7 @@
   </div>
 </section>
 </main>
-<!-- The only outside script on this website: Paddle's checkout, on this page only. -->
+<!-- Paddle's checkout, on this page only. The website's only other outside script is the visitor counter (assets/count.js). -->
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
   var PRICE_ID = "pri_01m92ygg79yv93t4jbkygv814j";
@@ -57,5 +57,6 @@
   document.getElementById("buy").addEventListener("click", openCheckout);
   if (!/[?&]_ptxn=/.test(location.search)) openCheckout();
 </script>
+<script src="../assets/count.js?v=1" defer></script>
 </body>
 </html>
